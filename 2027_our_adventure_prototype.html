@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 OUR ADVENTURE</title>
+<style>
+:root{--ink:#294563;--muted:#71849a;--blue:#dfeeff;--blue2:#edf5ff;--mint:#dff2e8;--pink:#ffe8ee;--gold:#fff1cf;--line:#dce7f1;--white:#fff;--shadow:0 12px 35px #29456312}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.shell{max-width:1120px;margin:auto;padding:24px 18px 60px}
+.hero{background:linear-gradient(135deg,#e6f1ff,#f4eaff 60%,#e8f7ef);border:1px solid #e2eaf4;border-radius:28px;padding:28px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.hero:after{content:"✦  ·  ☁  ·  ✧";position:absolute;right:25px;top:20px;font-size:24px;color:#91a9c6;letter-spacing:12px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#6484a8}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.08;margin:12px 0;color:#2c4d70;letter-spacing:-1.5px}
+.hero p{margin:0;color:#617b98;font-size:15px}
+.hero-art{margin-top:22px;height:145px;border-radius:18px;background:linear-gradient(180deg,#d4e8ff,#f1eaff 65%,#e6f3e9);position:relative;overflow:hidden}
+.sun{position:absolute;width:54px;height:54px;border-radius:50%;background:#fff1bd;right:13%;top:20px;box-shadow:0 0 0 12px #fff1bd55}
+.cloud{position:absolute;background:#ffffffbd;width:120px;height:32px;border-radius:40px;top:35px;left:9%}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:48px;height:48px;left:20px;top:-20px}.cloud:after{width:38px;height:38px;left:58px;top:-13px}
+.hill{position:absolute;bottom:-62px;width:65%;height:125px;border-radius:50% 50% 0 0;background:#b8d9cf;left:-5%;transform:rotate(-5deg)}
+.hill.two{left:40%;bottom:-78px;background:#c5d9ed;transform:rotate(5deg)}
+.path{position:absolute;bottom:20px;left:20%;width:62%;height:48px;border-top:5px dotted #fff;border-radius:50%;transform:rotate(-7deg)}
+.flag{position:absolute;right:15%;bottom:44px;font-size:30px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 2px 22px;flex-wrap:wrap}
+.timepill,.pill{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;font-size:12px;color:#627a94}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tab{background:white;border:1px solid var(--line);border-radius:16px;padding:13px 10px;text-align:left;color:var(--ink);box-shadow:0 4px 14px #29456308}
+.tab b{display:block;font-size:14px;margin-top:5px}.tab span{font-size:20px}.tab.active{background:#e8f2ff;border-color:#a9c8eb}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:16px}
+.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+h2{font-size:21px;margin:0 0 5px;letter-spacing:-.5px}h3{font-size:15px;margin:0 0 8px}
+.sub{font-size:12px;color:var(--muted);margin:0}
+.monthnav{display:flex;gap:7px;align-items:center}.monthnav button,.secondary{background:#f0f5fb;color:#486582;border:1px solid #dce7f1;border-radius:11px;padding:8px 12px}
+.monthnav strong{min-width:70px;text-align:center}
+.roadmap{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.month{background:#f7faff;border:1px solid #e1eaf4;border-radius:15px;padding:13px 9px;min-height:105px;text-align:left;color:var(--ink);position:relative;transition:.15s}
+.month:hover{transform:translateY(-2px)}.month.selected{background:#e5f0ff;border:2px solid #82addb;padding:12px 8px}
+.month.current:after{content:"NOW";position:absolute;right:8px;top:8px;font-size:8px;letter-spacing:1px;color:#5485b7;font-weight:900}
+.month .num{font-size:10px;color:#7c93ad;font-weight:800;letter-spacing:1px}.month b{display:block;font-size:13px;margin:8px 0 4px}.month small{font-size:10px;color:#7b8ea4;line-height:1.3;display:block}
+.monthdetail{margin-top:15px;background:linear-gradient(110deg,#f1f7ff,#f5f1ff);border-radius:16px;padding:16px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.monthdetail p{margin:5px 0 0;font-size:12px;color:#71849a}.monthdetail .emoji{font-size:32px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:#657d97;font-weight:700}
+input,textarea,select{width:100%;border:1px solid #dce6f0;border-radius:11px;padding:11px 12px;background:#fbfdff;color:var(--ink);outline:none}textarea{min-height:86px;resize:vertical}
+.primary{background:#557fae;color:white;border-radius:11px;padding:11px 15px;font-weight:700}.primary:hover{background:#426c9b}
+.avatar{width:58px;height:58px;border-radius:50%;background:#e7f0ff;display:grid;place-items:center;font-size:28px;border:3px solid white;box-shadow:0 0 0 1px #d6e3f0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+.profiletop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.progress{height:10px;background:#edf2f7;border-radius:99px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,#79b5a0,#78a7dc);border-radius:99px}
+.quest{display:flex;align-items:center;gap:10px;border:1px solid #e5edf4;border-radius:13px;padding:11px;margin:9px 0}.quest input[type=checkbox]{width:18px;height:18px;accent-color:#5e9c83}.quest .qtext{flex:1;font-size:13px}.quest.done .qtext{text-decoration:line-through;color:#8ba095}
+.mapbox{height:330px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(160deg,#e8f3ff,#e7f4ed 58%,#fff2df);border:1px solid #dce9e9}
+.island{position:absolute;border-radius:50%;background:#c4dfd4;filter:drop-shadow(0 7px 0 #b3d1c6)}.island.a{width:190px;height:100px;left:8%;top:24%;transform:rotate(-20deg)}.island.b{width:210px;height:115px;right:8%;top:18%;background:#c8dcef;transform:rotate(15deg)}.island.c{width:250px;height:105px;left:32%;bottom:8%;background:#f1dfbd;transform:rotate(-5deg)}
+.maplabel{position:absolute;font-size:10px;color:#69839b;font-weight:800;letter-spacing:1px}
+.pin{position:absolute;display:flex;align-items:center;gap:5px;background:white;border:1px solid #dbe7f1;border-radius:30px;padding:4px 8px 4px 4px;box-shadow:0 5px 12px #35516b20;font-size:10px;font-weight:700}
+.pin .mini{width:26px;height:26px;border-radius:50%;background:#e8efff;display:grid;place-items:center;font-size:15px;overflow:hidden}.pin img{width:100%;height:100%;object-fit:cover}
+.post{border:1px solid #e4ebf2;border-radius:15px;padding:13px;margin:10px 0}.posthead{display:flex;align-items:center;gap:9px}.posthead .avatar{width:36px;height:36px;font-size:17px}.post p{font-size:13px;line-height:1.55;color:#526b84}.post img.photo{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:9px}
+.empty{color:#8a9bad;text-align:center;padding:24px;font-size:13px}
+.notice{background:#fff7e6;border:1px solid #f4e4bb;border-radius:12px;padding:11px 13px;color:#8a713e;font-size:11px;line-height:1.5;margin-top:14px}
+.hidden{display:none!important}
+footer{text-align:center;color:#8da0b3;font-size:11px;padding:24px 0}
+@media(max-width:700px){.shell{padding:13px 12px 40px}.hero{padding:21px}.tabs{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}.panel{padding:16px}.monthdetail{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+ <div class="eyebrow">A YEAR OF LITTLE ADVENTURES</div>
+ <h1>2027 OUR<br>ADVENTURE</h1>
+ <p>우리의 새로운 1년, 함께 떠나는 모험!</p>
+ <div class="hero-art"><div class="sun"></div><div class="cloud"></div><div class="hill"></div><div class="hill two"></div><div class="path"></div><div class="flag">🚩</div></div>
+</header>
+<div class="topline"><span class="timepill" id="clock">🕒 한국 표준시 확인 중…</span><span class="pill">🧭 OUR ADVENTURE · 2027</span></div>
+<section class="panel" id="roadmapPanel">
+ <div class="panelhead"><div><h2>🗺️ 모험 로드맵</h2><p class="sub">12개의 스테이지를 지나 우리만의 한 해를 완성해요.</p></div><div class="monthnav"><button id="prev">‹</button><strong id="monthTitle">1월</strong><button id="next">›</button></div></div>
+ <div class="roadmap" id="roadmap"></div>
+ <div class="monthdetail"><div><b id="detailTitle">1월 · 모험의 시작</b><p id="detailDesc">새해 목표를 정하고 나만의 모험을 시작해요.</p></div><div class="emoji" id="detailEmoji">🚩</div></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="profile"><span>🧑‍🚀</span><b>프로필</b><small>나를 소개해요</small></button>
+ <button class="tab" data-tab="quests"><span>🎯</span><b>나의 퀘스트</b><small>목표와 달성률</small></button>
+ <button class="tab" data-tab="map"><span>🧭</span><b>모험가 지도</b><small>함께하는 모험가</small></button>
+ <button class="tab" data-tab="board"><span>📸</span><b>응원 게시판</b><small>사진과 에피소드</small></button>
+</nav>
+<section class="panel tabpanel" id="profile">
+ <div class="panelhead"><div><h2>🧑‍🚀 나의 프로필</h2><p class="sub">모험가 등록을 완료하고 나만의 목표를 소개해요.</p></div></div>
+ <div class="profiletop"><div class="avatar" id="avatarPreview">🌟</div><div><b id="profileName">새로운 모험가</b><p class="sub">2027 ADVENTURER</p></div></div>
+ <div class="grid2">
+  <div class="field"><label>닉네임</label><input id="nickname" placeholder="모험가 닉네임"></div>
+  <div class="field"><label>프로필 사진</label><input id="avatarFile" type="file" accept="image/*"></div>
+ </div>
+ <div class="field"><label>나의 2027년 목표 한마디</label><textarea id="intro" placeholder="올해 나는 이런 모험을 하고 싶어요!"></textarea></div>
+ <div class="field"><label>나의 주요 목표 (한 줄씩 입력)</label><textarea id="goalsInput" placeholder="예: 운동 주 2회 하기&#10;예: 새로운 곳으로 여행 가기&#10;예: 책 10권 읽기"></textarea></div>
+ <button class="primary" id="saveProfile">프로필 저장하기</button>
+ <div class="notice">현재 파일은 개인 브라우저에서 체험하는 시제품입니다. 저장한 프로필과 목표는 이 기기에만 보관되며, 다른 참여자에게 자동 공유되지는 않습니다.</div>
+</section>
+<section class="panel tabpanel hidden" id="quests">
+ <div class="panelhead"><div><h2>🎯 나의 퀘스트</h2><p class="sub">작은 실천이 모여 멋진 모험이 돼요.</p></div></div>
+ <div style="display:flex;justify-content:space-between;margin:8px 0"><b>전체 달성률</b><b id="rate">0%</b></div><div class="progress"><i id="bar" style="width:0%"></i></div>
+ <div id="questList"></div>
+ <div class="field"><label>새로운 퀘스트 추가</label><div style="display:flex;gap:8px"><input id="newQuest" placeholder="새 목표를 입력해 주세요"><button class="primary" id="addQuest">추가</button></div></div>
+</section>
+<section class="panel tabpanel hidden" id="map">
+ <div class="panelhead"><div><h2>🧭 모험가 지도</h2><p class="sub">우리의 모험은 각자의 자리에서 함께 이어집니다.</p></div><span class="pill" id="adventurerCount">1명의 모험가</span></div>
+ <div class="mapbox">
+  <div class="island a"></div><div class="island b"></div><div class="island c"></div>
+  <span class="maplabel" style="left:12%;top:18%">DREAM ISLAND</span><span class="maplabel" style="right:13%;top:12%">CHALLENGE BAY</span><span class="maplabel" style="left:43%;bottom:14%">HAPPY CAMP</span>
+  <div class="pin" style="left:13%;top:43%"><span class="mini">🌟</span><span id="mapName">나</span></div>
+  <div class="pin" style="left:53%;top:24%"><span class="mini">🐻</span>함께할 모험가</div>
+  <div class="pin" style="right:9%;bottom:23%"><span class="mini">🐰</span>우리의 친구</div>
+  <div class="pin" style="left:42%;bottom:24%"><span class="mini">🦊</span>새로운 도전</div>
+ </div>
+ <p class="sub" style="margin-top:12px">지도 위 캐릭터는 디자인 예시입니다. 실제 참여자 위치와 프로필을 공유하려면 계정 및 공용 데이터베이스 연결이 필요합니다.</p>
+</section>
+<section class="panel tabpanel hidden" id="board">
+ <div class="panelhead"><div><h2>📸 응원 게시판</h2><p class="sub">작은 성취도, 즐거운 에피소드도 함께 나눠요.</p></div></div>
+ <div class="field"><label>오늘의 모험 기록</label><textarea id="postText" placeholder="오늘 어떤 일이 있었나요?"></textarea></div>
+ <div class="field"><label>활동 사진 첨부</label><input type="file" id="postPhoto" accept="image/*"></div>
+ <button class="primary" id="addPost">기록 올리기</button>
+ <div id="posts"><div class="empty">첫 번째 모험 이야기를 남겨보세요 ✨</div></div>
+ <div class="notice">게시글과 사진은 현재 이 브라우저 안에서만 보관됩니다. 실제 단체 게시판으로 운영하려면 사진 저장 공간과 공용 데이터베이스가 필요합니다.</div>
+</section>
+<footer>✦ 2027 OUR ADVENTURE · 작은 목표가 모여 우리의 이야기가 됩니다 ✦</footer>
+</div>
+<script>
+const months=[
+["모험의 시작","새해 목표를 정하고 나만의 모험을 시작해요.","🚩"],
+["첫 번째 도전","작은 목표 하나를 실천하며 자신감을 쌓아요.","🥾"],
+["새로운 발견","새로운 취미와 경험을 찾아봐요.","🔎"],
+["봄날의 모험","따뜻한 계절, 밖으로 나가 추억을 만들어요.","🌷"],
+["함께하는 즐거움","서로의 활동을 공유하고 응원해요.","🤝"],
+["중간 점검","상반기 목표를 돌아보고 다음 여정을 준비해요.","🧭"],
+["여름의 도전","새로운 경험에 용기 내어 도전해요.","☀️"],
+["추억 수집","사진과 에피소드로 여름을 기록해요.","📸"],
+["다시 출발","남은 목표를 재정비하고 다시 출발해요.","🍃"],
+["성장의 계절","올해 달라진 나의 모습을 발견해요.","🍂"],
+["마지막 퀘스트","아직 이루지 못한 목표에 도전해요.","🏁"],
+["모험의 엔딩","1년의 기록과 추억을 함께 돌아봐요.","🎆"]
+];
+let selected=1, profile={}, quests=[], posts=[];
+const $=id=>document.getElementById(id);
+function kstParts(){
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ return Object.fromEntries(parts.map(p=>[p.type,p.value]));
+}
+function currentAdventureMonth(){const p=kstParts();const y=+p.year;if(y<2027)return 1;if(y>2027)return 12;return +p.month;}
+function updateClock(){const p=kstParts();$("clock").textContent=`🕒 한국 표준시 · ${p.year}.${p.month}.${p.day} ${p.hour}:${p.minute}:${p.second}`;}
+function renderRoadmap(){
+ $("roadmap").innerHTML=months.map((m,i)=>`<button class="month ${selected===i+1?'selected':''} ${currentAdventureMonth()===i+1?'current':''}" data-month="${i+1}"><span class="num">STAGE ${String(i+1).padStart(2,'0')}</span><b>${i+1}월 · ${m[2]}</b><small>${m[0]}</small></button>`).join("");
+ document.querySelectorAll(".month").forEach(b=>b.onclick=()=>{selected=+b.dataset.month;renderRoadmap()});
+ const m=months[selected-1];$("monthTitle").textContent=selected+"월";$("detailTitle").textContent=selected+"월 · "+m[0];$("detailDesc").textContent=m[1];$("detailEmoji").textContent=m[2];
+}
+$("prev").onclick=()=>{selected=Math.max(1,selected-1);renderRoadmap()};
+$("next").onclick=()=>{selected=Math.min(12,selected+1);renderRoadmap()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabpanel").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));});
+function saveLocal(){localStorage.setItem("ourAdventureProfile",JSON.stringify(profile));localStorage.setItem("ourAdventureQuests",JSON.stringify(quests));localStorage.setItem("ourAdventurePosts",JSON.stringify(posts));}
+function loadLocal(){try{profile=JSON.parse(localStorage.getItem("ourAdventureProfile")||"{}");quests=JSON.parse(localStorage.getItem("ourAdventureQuests")||"[]");posts=JSON.parse(localStorage.getItem("ourAdventurePosts")||"[]")}catch(e){profile={};quests=[];posts=[]}}
+function showProfile(){ $("nickname").value=profile.name||"";$("intro").value=profile.intro||"";$("goalsInput").value=profile.goalsText||"";$("profileName").textContent=profile.name||"새로운 모험가";$("mapName").textContent=profile.name||"나";$("avatarPreview").innerHTML=profile.avatar?`<img src="${profile.avatar}">`:"🌟"; }
+$("avatarFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{profile.avatar=r.result;$("avatarPreview").innerHTML=`<img src="${r.result}">`};r.readAsDataURL(f)};
+$("saveProfile").onclick=()=>{profile.name=$("nickname").value.trim()||"새로운 모험가";profile.intro=$("intro").value;profile.goalsText=$("goalsInput").value;const lines=profile.goalsText.split("\n").map(x=>x.trim()).filter(Boolean);if(lines.length&&!quests.length)quests=lines.map(text=>({text,done:false}));saveLocal();showProfile();renderQuests();alert("프로필이 이 기기에 저장됐어요!");};
+function renderQuests(){const total=quests.length,done=quests.filter(q=>q.done).length,rate=total?Math.round(done/total*100):0;$("rate").textContent=rate+"%";$("bar").style.width=rate+"%";$("questList").innerHTML=quests.length?quests.map((q,i)=>`<div class="quest ${q.done?'done':''}"><input type="checkbox" data-q="${i}" ${q.done?'checked':''}><span class="qtext">${escapeHtml(q.text)}</span><button data-del="${i}" class="secondary">삭제</button></div>`).join(""):'<div class="empty">아직 등록된 퀘스트가 없어요. 첫 목표를 추가해 보세요!</div>';document.querySelectorAll("[data-q]").forEach(el=>el.onchange=()=>{quests[+el.dataset.q].done=el.checked;saveLocal();renderQuests()});document.querySelectorAll("[data-del]").forEach(el=>el.onclick=()=>{quests.splice(+el.dataset.del,1);saveLocal();renderQuests()});}
+$("addQuest").onclick=()=>{const v=$("newQuest").value.trim();if(!v)return;quests.push({text:v,done:false});$("newQuest").value="";saveLocal();renderQuests()};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("addPost").onclick=()=>{const text=$("postText").value.trim(),file=$("postPhoto").files[0];if(!text&&!file){alert("에피소드나 사진을 하나 이상 추가해 주세요.");return;}const add=photo=>{posts.unshift({text,photo,date:new Date().toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}),name:profile.name||"모험가"});saveLocal();renderPosts();$("postText").value="";$("postPhoto").value=""};if(file){const r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(file)}else add("");};
+function renderPosts(){$("posts").innerHTML=posts.length?posts.map(p=>`<article class="post"><div class="posthead"><div class="avatar">${profile.avatar?`<img src="${profile.avatar}">`:"🌟"}</div><div><b>${escapeHtml(p.name)}</b><div class="sub">${escapeHtml(p.date)}</div></div></div>${p.text?`<p>${escapeHtml(p.text)}</p>`:""}${p.photo?`<img class="photo" src="${p.photo}">`:""}</article>`).join(""):'<div class="empty">첫 번째 모험 이야기를 남겨보세요 ✨</div>';}
+loadLocal();showProfile();renderQuests();renderPosts();selected=currentAdventureMonth();renderRoadmap();updateClock();setInterval(updateClock,1000);
+</script>
+</body>
+</html>
